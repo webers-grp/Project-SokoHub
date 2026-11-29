@@ -133,7 +133,8 @@ function mpesa_get_access_token(?array $config = null): array
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 4,
         CURLOPT_CONNECTTIMEOUT => 3,
-        CURLOPT_SSL_VERIFYPEER => $config['is_live'],
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
     ]);
 
     $response = curl_exec($ch);
@@ -298,7 +299,8 @@ function mpesa_initiate_stk_push(PDO $pdo, int $orderId, string $phone, float $a
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT        => 5,
             CURLOPT_CONNECTTIMEOUT => 3,
-            CURLOPT_SSL_VERIFYPEER => $config['is_live'],
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
         ]);
 
         $response = curl_exec($ch);
@@ -597,7 +599,8 @@ function mpesa_query_stk_status(PDO $pdo, string $checkoutRequestId): array
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 4,
         CURLOPT_CONNECTTIMEOUT => 3,
-        CURLOPT_SSL_VERIFYPEER => $config['is_live'],
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
     ]);
 
     $response = curl_exec($ch);
@@ -878,7 +881,7 @@ function mpesa_generate_settlement_ledger(PDO $pdo, int $orderId, bool $executeN
  */
 function mpesa_execute_single_payout(PDO $pdo, int $payoutId): array
 {
-    $stmt = $pdo->prepare('SELECT p.*, o.order_code FROM payouts p INNER JOIN orders o ON o.id = p.order_id WHERE p.id = :id LIMIT 1');
+    $stmt = $pdo->prepare('SELECT p.*, o.order_code, o.payment_status, o.order_status FROM payouts p INNER JOIN orders o ON o.id = p.order_id WHERE p.id = :id LIMIT 1');
     $stmt->execute([':id' => $payoutId]);
     $payout = $stmt->fetch();
 
@@ -888,6 +891,15 @@ function mpesa_execute_single_payout(PDO $pdo, int $payoutId): array
 
     if ($payout['status'] === 'succeeded') {
         return ['ok' => true, 'message' => 'Payout already succeeded.'];
+    }
+
+    // Money Guard: Order must be verified paid and not cancelled
+    if (($payout['payment_status'] ?? '') !== 'paid') {
+        return ['ok' => false, 'message' => 'Cannot execute payout: Order is not paid (current payment status: ' . ($payout['payment_status'] ?? 'unpaid') . ').'];
+    }
+
+    if (($payout['order_status'] ?? '') === 'cancelled') {
+        return ['ok' => false, 'message' => 'Cannot execute payout: Order has been cancelled.'];
     }
 
     $config = get_mpesa_config();
@@ -977,7 +989,8 @@ function mpesa_execute_single_payout(PDO $pdo, int $payoutId): array
         CURLOPT_POSTFIELDS     => json_encode($payload),
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT        => 20,
-        CURLOPT_SSL_VERIFYPEER => $config['is_live'],
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
     ]);
 
     $response = curl_exec($ch);
@@ -1015,6 +1028,14 @@ function mpesa_execute_single_payout(PDO $pdo, int $payoutId): array
  */
 function mpesa_trigger_order_delivery_payouts(PDO $pdo, int $orderId): array
 {
+    // Guard: Order must be paid and delivered before triggering payouts
+    $chk = $pdo->prepare("SELECT payment_status, order_status FROM orders WHERE id = :oid LIMIT 1");
+    $chk->execute([':oid' => $orderId]);
+    $ord = $chk->fetch();
+    if (!$ord || ($ord['payment_status'] ?? '') !== 'paid' || ($ord['order_status'] ?? '') !== 'delivered') {
+        return ['ok' => false, 'count' => 0, 'results' => [], 'message' => 'Order must be confirmed paid and delivered before payouts can be triggered.'];
+    }
+
     // Generate ledger if not already done
     mpesa_generate_settlement_ledger($pdo, $orderId, false);
 

@@ -97,6 +97,42 @@ if (IS_PRODUCTION) {
     error_reporting(E_ALL);
 }
 
+// Global Exception Sanitizer (OWASP ASVS V7.1)
+set_exception_handler(function (Throwable $e) {
+    $ref = 'ERR-' . strtoupper(substr(hash('sha256', $e->getMessage() . $e->getFile() . $e->getLine() . microtime()), 0, 8));
+    error_log("[{$ref}] Uncaught Exception: " . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
+
+    if (PHP_SAPI === 'cli') {
+        fwrite(STDERR, "[{$ref}] Fatal Exception: " . $e->getMessage() . "\n");
+        exit(1);
+    }
+
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+
+    if (IS_PRODUCTION) {
+        echo '<!DOCTYPE html><html><head><title>System Notice | SokoHub</title><meta name="viewport" content="width=device-width, initial-scale=1">'
+           . '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:1rem;}'
+           . '.box{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:2rem;max-width:480px;text-align:center;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);}'
+           . 'h1{color:#dc2626;font-size:1.35rem;margin:0 0 0.5rem;}p{color:#64748b;font-size:0.9rem;margin:0 0 1.25rem;}'
+           . 'code{background:#f1f5f9;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.8rem;color:#334155;}'
+           . 'a{display:inline-block;background:#16a34a;color:#fff;text-decoration:none;padding:0.6rem 1.25rem;border-radius:8px;font-weight:600;font-size:0.875rem;}'
+           . '</style></head><body><div class="box">'
+           . '<h1>Service Temporarily Unavailable</h1>'
+           . '<p>An unexpected error occurred while processing your request. Our technical team has been notified.</p>'
+           . '<p>Reference ID: <code>' . htmlspecialchars($ref, ENT_QUOTES, 'UTF-8') . '</code></p>'
+           . '<a href="/">Return to Home</a>'
+           . '</div></body></html>';
+    } else {
+        echo '<div style="background:#fee2e2;border:1px solid #ef4444;color:#991b1b;padding:1rem;font-family:monospace;margin:1rem;border-radius:8px;">'
+           . '<strong>[DEV ERROR ' . htmlspecialchars($ref, ENT_QUOTES, 'UTF-8') . ']:</strong> ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8')
+           . '<br><small>in ' . htmlspecialchars($e->getFile(), ENT_QUOTES, 'UTF-8') . ':' . (int) $e->getLine() . '</small></div>';
+    }
+    exit(1);
+});
+
 /**
  * Automatically detect base URL prefix whether hosted at domain root
  * (InfinityFree, PHP built-in server, Render) or in a subfolder (XAMPP htdocs/Project-SokoHub).

@@ -70,6 +70,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':uid'   => $userId,
             ]);
 
+            // Audit log & Notify seller of security-sensitive disbursement change
+            Audit::record('seller.payout_destination_changed', 'seller_profile', (int) $seller['id'], [
+                'old_type'    => $seller['payout_type'],
+                'old_account' => Security::maskPhone($seller['payout_account'] ?? ''),
+                'new_type'    => $payoutType,
+                'new_account' => Security::maskPhone($normalizedAccount),
+            ], $userId, $user['role']);
+
+            require_once __DIR__ . '/../../includes/notifications.php';
+            Notifications::notify(
+                $userId,
+                'Security Alert: Payout Destination Updated',
+                'Your seller payout disbursement destination was updated to ' . ucfirst($payoutType) . ' (' . Security::maskPhone($normalizedAccount) . '). If you did not authorize this change, please contact support immediately.',
+                'security'
+            );
+
             set_flash('success', 'Payout destination updated successfully! Future sales will be disbursed to ' . $normalizedAccount . '.');
             redirect('pages/dashboard/seller_payout_settings.php');
         }

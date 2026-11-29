@@ -21,7 +21,11 @@ $old = [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!verify_csrf($_POST['csrf_token'] ?? null)) {
+    $clientIp = Security::getClientIp();
+    $rate = RateLimiter::check('register_account', $clientIp, 10, 3600);
+    if (!$rate['allowed']) {
+        $errors[] = 'Too many registration attempts from your IP address. Please try again in ' . ceil($rate['retry_after'] / 60) . ' minutes.';
+    } elseif (!verify_csrf($_POST['csrf_token'] ?? null)) {
         $errors[] = 'Invalid security token. Please refresh and try again.';
     } else {
         $old['full_name'] = trim((string) ($_POST['full_name'] ?? ''));

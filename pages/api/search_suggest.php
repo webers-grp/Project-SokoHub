@@ -11,6 +11,16 @@ header('X-Content-Type-Options: nosniff');
 
 require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../includes/security.php';
+
+$clientIp = Security::getClientIp();
+$rate = RateLimiter::check('search_suggest', $clientIp, 60, 60);
+if (!$rate['allowed']) {
+    http_response_code(429);
+    header('Retry-After: ' . $rate['retry_after']);
+    echo json_encode(['ok' => false, 'error' => 'Rate limit exceeded. Please wait ' . $rate['retry_after'] . 's.'], JSON_UNESCAPED_SLASHES);
+    exit;
+}
 
 $query = trim((string) ($_GET['q'] ?? ''));
 

@@ -10,6 +10,16 @@ header('Content-Type: application/json; charset=utf-8');
 
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/mpesa.php';
+require_once __DIR__ . '/../../includes/security.php';
+
+$clientIp = Security::getClientIp();
+$rate = RateLimiter::check('mpesa_status_poll', $clientIp, 60, 60);
+if (!$rate['allowed']) {
+    http_response_code(429);
+    header('Retry-After: ' . $rate['retry_after']);
+    echo json_encode(['ok' => false, 'status' => 'rate_limited', 'message' => 'Polling rate limit exceeded. Please wait.'], JSON_UNESCAPED_SLASHES);
+    exit;
+}
 
 init_session();
 $pdo = get_db_connection();

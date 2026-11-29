@@ -95,7 +95,7 @@ if ($reportType === 'sales') {
         $out = fopen('php://output', 'w');
         fputcsv($out, ['Order Code', 'Date', 'Product', 'Quantity', 'Line Total (KSh)', 'Payment Method', 'Order Status']);
         foreach ($salesOrders as $r) {
-            fputcsv($out, [$r['order_code'], $r['order_date'], $r['product_name'], $r['quantity'], $r['line_total'], $r['payment_method'], $r['order_status']]);
+            fputcsv($out, sanitize_csv_row([$r['order_code'], $r['order_date'], $r['product_name'], $r['quantity'], $r['line_total'], $r['payment_method'], $r['order_status']]));
         }
         fclose($out);
         exit;
@@ -163,7 +163,7 @@ if ($reportType === 'inventory') {
         $out = fopen('php://output', 'w');
         fputcsv($out, ['ID', 'Product', 'Category', 'Seller', 'Condition', 'Unit Price (KSh)', 'Stock Qty', 'Inventory Value (KSh)']);
         foreach ($invRows as $r) {
-            fputcsv($out, [$r['id'], $r['name'], $r['category_name'], $r['seller_name'], $r['condition_type'], $r['price'], $r['stock_qty'], $r['stock_value']]);
+            fputcsv($out, sanitize_csv_row([$r['id'], $r['name'], $r['category_name'], $r['seller_name'], $r['condition_type'], $r['price'], $r['stock_qty'], $r['stock_value']]));
         }
         fclose($out);
         exit;
@@ -211,7 +211,7 @@ if ($reportType === 'deliveries') {
         $out = fopen('php://output', 'w');
         fputcsv($out, ['Rider Name', 'Transport', 'Service Area', 'Total Assigned', 'Completed', 'Earned Fees (KSh)']);
         foreach ($riderRows as $r) {
-            fputcsv($out, [$r['rider_name'], $r['transport_method'], $r['service_area'], $r['total_assigned'], $r['completed_count'], $r['earned_fees']]);
+            fputcsv($out, sanitize_csv_row([$r['rider_name'], $r['transport_method'], $r['service_area'], $r['total_assigned'], $r['completed_count'], $r['earned_fees']]));
         }
         fclose($out);
         exit;
@@ -254,7 +254,7 @@ if ($reportType === 'vendors') {
         $out = fopen('php://output', 'w');
         fputcsv($out, ['Business Name', 'Owner', 'Town', 'Active Products', 'Units Sold', 'Gross Revenue (KSh)']);
         foreach ($topSellers as $r) {
-            fputcsv($out, [$r['business_name'], $r['owner_name'], $r['town'], $r['product_count'], $r['units_sold'], $r['gross_revenue']]);
+            fputcsv($out, sanitize_csv_row([$r['business_name'], $r['owner_name'], $r['town'], $r['product_count'], $r['units_sold'], $r['gross_revenue']]));
         }
         fclose($out);
         exit;

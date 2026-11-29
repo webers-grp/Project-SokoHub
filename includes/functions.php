@@ -400,3 +400,25 @@ function handle_product_image_upload(array $file, string $fallbackImage): array
 
     return ['assets/img/uploads/' . $filename, null];
 }
+
+/**
+ * Sanitize a value for safe CSV export, mitigating CSV / Formula Injection (DDE).
+ * Prepends a single quote if the first character is an executable spreadsheet formula symbol (=, +, -, @, \t, \r).
+ */
+function sanitize_csv_cell(mixed $val): string
+{
+    $str = (string) $val;
+    if ($str !== '' && in_array($str[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+        return "'" . $str;
+    }
+    return $str;
+}
+
+/**
+ * Sanitize an entire array of cells for safe CSV export.
+ */
+function sanitize_csv_row(array $row): array
+{
+    return array_map('sanitize_csv_cell', $row);
+}
+

@@ -313,7 +313,7 @@ require_once __DIR__ . '/../../includes/header.php';
                                     <?= e($sizeKB) ?>
                                 </td>
                                 <td style="padding: 0.75rem;">
-                                    <a href="<?= e(url($doc['file_path'])) ?>" target="_blank" class="btn btn-outline btn-sm" style="font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.25rem;">
+                                    <a href="<?= e(url('pages/api/kyc_document.php?id=' . (int) $doc['id'])) ?>" target="_blank" class="btn btn-outline btn-sm" style="font-size: 0.8rem; display: inline-flex; align-items: center; gap: 0.25rem;">
                                         <?= icon('eye', 'lucide-xs', 'blue') ?>
                                         <span>View <?= $isPdf ? 'PDF' : 'Image' ?></span>
                                     </a>

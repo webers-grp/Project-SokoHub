@@ -15,7 +15,11 @@ $old = [
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!verify_csrf($_POST['csrf_token'] ?? null)) {
+    $clientIp = Security::getClientIp();
+    $rate = RateLimiter::check('contact_form', $clientIp, 5, 600);
+    if (!$rate['allowed']) {
+        $errors[] = 'Too many inquiries submitted from your IP address. Please wait ' . $rate['retry_after'] . ' seconds before trying again.';
+    } elseif (!verify_csrf($_POST['csrf_token'] ?? null)) {
         $errors[] = 'Security token mismatch. Please refresh the page and try again.';
     } else {
         $old['name'] = trim((string) ($_POST['name'] ?? ''));

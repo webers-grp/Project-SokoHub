@@ -196,7 +196,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'INSERT INTO order_items (order_id, product_id, seller_id, quantity, unit_price, line_total)
                      VALUES (:oid, :pid, :sid, :qty, :price, :line)'
                 );
-                $stockStmt = $pdo->prepare('UPDATE products SET stock_qty = stock_qty - :qty WHERE id = :pid');
+                $stockStmt = $pdo->prepare('UPDATE products SET stock_qty = stock_qty - :qty WHERE id = :pid AND stock_qty >= :qty');
                 $stockMoveStmt = $pdo->prepare('
                     INSERT INTO stock_movements (product_id, order_id, change_qty, reason, balance_after, created_by, created_at)
                     VALUES (:pid, :oid, :qty, "reserve", :bal, :uid, NOW())
@@ -218,6 +218,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ':qty' => $vi['qty'],
                         ':pid' => $vi['id'],
                     ]);
+                    if ($stockStmt->rowCount() === 0) {
+                        throw new RuntimeException('Concurrent inventory race condition detected: insufficient stock for "' . $vi['name'] . '".');
+                    }
 
                     $bStmt = $pdo->prepare('SELECT stock_qty FROM products WHERE id = :pid LIMIT 1');
                     $bStmt->execute([':pid' => $vi['id']]);

@@ -250,6 +250,18 @@ function request_order_refund(PDO $pdo, int $orderId, float $amount, string $rea
             return ['ok' => false, 'message' => 'A refund request is already pending for this order.'];
         }
 
+        // Validate refund amount does not exceed remaining refundable balance
+        $orderTotal = (float) $order['total_amount'];
+        $refundAmt = ($amount > 0 && $amount <= $orderTotal) ? $amount : $orderTotal;
+
+        $sumStmt = $pdo->prepare("SELECT COALESCE(SUM(amount), 0) FROM refunds WHERE order_id = :oid AND status IN ('approved', 'completed')");
+        $sumStmt->execute([':oid' => $orderId]);
+        $alreadyRefunded = (float) $sumStmt->fetchColumn();
+
+        if (($alreadyRefunded + $refundAmt) > ($orderTotal + 0.01)) {
+            return ['ok' => false, 'message' => 'Requested refund amount exceeds the remaining refundable balance of the order.'];
+        }
+
         $payStmt = $pdo->prepare("SELECT id FROM payments WHERE order_id = :oid AND status = 'succeeded' ORDER BY id DESC LIMIT 1");
         $payStmt->execute([':oid' => $orderId]);
         $paymentId = $payStmt->fetchColumn() ?: null;
@@ -261,7 +273,7 @@ function request_order_refund(PDO $pdo, int $orderId, float $amount, string $rea
         $ins->execute([
             ':oid'    => $orderId,
             ':pid'    => $paymentId,
-            ':amt'    => $amount > 0 ? $amount : $order['total_amount'],
+            ':amt'    => $refundAmt,
             ':reason' => trim($reason),
             ':uid'    => $userId,
         ]);
@@ -270,7 +282,7 @@ function request_order_refund(PDO $pdo, int $orderId, float $amount, string $rea
         Audit::record('refund.requested', 'refund', $refundId, [
             'order_id'   => $orderId,
             'order_code' => $order['order_code'],
-            'amount'     => $amount,
+            'amount'     => $refundAmt,
             'reason'     => $reason,
         ], $userId, 'buyer');
 
