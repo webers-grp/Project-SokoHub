@@ -18,7 +18,7 @@ $userId = (int) $user['id'];
 $pdo = get_db_connection();
 
 // 1. User Profile
-$pStmt = $pdo->prepare('SELECT id, full_name, email, phone, role, status, created_at, updated_at FROM users WHERE id = :uid LIMIT 1');
+$pStmt = $pdo->prepare('SELECT id, full_name, email, phone, role, status, created_at, last_seen_at FROM users WHERE id = :uid LIMIT 1');
 $pStmt->execute([':uid' => $userId]);
 $profile = $pStmt->fetch(PDO::FETCH_ASSOC);
 
@@ -41,7 +41,7 @@ foreach ($orders as $ord) {
 }
 
 // 4. Reviews Submitted
-$rStmt = $pdo->prepare('SELECT r.id, r.product_id, p.name AS product_name, r.rating, r.comment, r.created_at FROM reviews r LEFT JOIN products p ON p.id = r.product_id WHERE r.buyer_id = :uid');
+$rStmt = $pdo->prepare('SELECT r.id, r.product_id, p.name AS product_name, r.rating, r.review_title, r.review_text, r.created_at FROM reviews r LEFT JOIN products p ON p.id = r.product_id WHERE r.buyer_id = :uid');
 $rStmt->execute([':uid' => $userId]);
 $reviews = $rStmt->fetchAll(PDO::FETCH_ASSOC);
 

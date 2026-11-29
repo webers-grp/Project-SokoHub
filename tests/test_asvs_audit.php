@@ -142,6 +142,29 @@ $configSource = file_get_contents(__DIR__ . '/../config/config.php');
 assert_asvs(str_contains($configSource, 'set_exception_handler('), 'ASVS-08a: Custom global exception handler registered in config/config.php');
 assert_asvs(str_contains($configSource, 'ERR-'), 'ASVS-08b: Sanitized error reference code generated without leaking internal paths');
 
+// 9. ASVS V8: KDPA Personal Data Export Integrity
+echo "\n9. KDPA Data Portability & Schema Integrity (ASVS V8)\n";
+$exportHarness = __DIR__ . '/test_data_export_harness.php';
+file_put_contents($exportHarness, '<?php
+session_id("asvsexporttest");
+session_start();
+$_SESSION["user"] = ["id" => ' . $testBuyerId . ', "role" => "buyer", "email" => "testbuyer@sokohub.test", "full_name" => "ASVS Test Buyer"];
+ob_start();
+require __DIR__ . "/../pages/auth/data_export.php";
+$raw = ob_get_clean();
+echo $raw;
+');
+
+$exportCmd = 'C:\xampp\php\php.exe ' . escapeshellarg($exportHarness);
+$exportOutput = shell_exec($exportCmd);
+@unlink($exportHarness);
+
+$exportJson = json_decode((string) $exportOutput, true);
+assert_asvs(is_array($exportJson), 'ASVS-09a: KDPA data export executes without error and generates valid JSON');
+assert_asvs(isset($exportJson['user_profile']['id']) && (int) $exportJson['user_profile']['id'] === $testBuyerId, 'ASVS-09b: Export payload contains valid user profile record');
+assert_asvs(array_key_exists('last_seen_at', $exportJson['user_profile'] ?? []), 'ASVS-09c: User profile correctly matches schema without column not found errors');
+assert_asvs(isset($exportJson['application']) && $exportJson['application'] === 'SokoHub Marketplace', 'ASVS-09d: Valid SokoHub application identifier in KDPA export');
+
 echo "\n=========================================================\n";
 echo "   OWASP ASVS Audit Suite: {$passed} PASSED, {$failed} FAILED\n";
 echo "=========================================================\n";
