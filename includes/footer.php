@@ -37,6 +37,7 @@ $footerCartCount = cart_count();
                 <li><a href="<?= e(url('pages/auth/register_seller.php')) ?>"><?= icon('store', 'lucide-xs', 'amber') ?> <span>Become a Seller</span></a></li>
                 <li><a href="<?= e(url('pages/auth/register_delivery.php')) ?>"><?= icon('truck', 'lucide-xs', 'emerald') ?> <span>Join Delivery Team</span></a></li>
                 <li><a href="<?= e(url('pages/auth/login.php')) ?>"><?= icon('log-in', 'lucide-xs', 'purple') ?> <span>Sign In</span></a></li>
+                <li><a href="#" data-pwa-install style="display: none; color: #ff6600; font-weight: 600;"><?= icon('download', 'lucide-xs', 'amber') ?> <span>Install SokoHub App</span></a></li>
             </ul>
         </div>
     </div>
@@ -135,5 +136,6 @@ document.getElementById('acceptCookieConsent')?.addEventListener('click', functi
     })();
 </script>
 <script src="<?= e(url('assets/js/app.js?v=' . filemtime(__DIR__ . '/../assets/js/app.js'))) ?>"></script>
+<script src="<?= e(url('assets/js/pwa.js?v=' . filemtime(__DIR__ . '/../assets/js/pwa.js'))) ?>"></script>
 </body>
 </html>

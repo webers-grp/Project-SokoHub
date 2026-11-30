@@ -214,7 +214,18 @@ class Notifications
                 ':msg'   => $message,
                 ':data'  => json_encode(['link_url' => $linkUrl]),
             ]);
-            return (int) $pdo->lastInsertId();
+            $notifId = (int) $pdo->lastInsertId();
+
+            // Trigger real-time Web Push notification if enabled
+            try {
+                require_once __DIR__ . '/push.php';
+                PushNotification::send($userId, $title, $message, $linkUrl);
+            } catch (Throwable $pe) {
+                // Non-blocking: log push error without halting database notification
+                error_log('Push notification dispatch note: ' . $pe->getMessage());
+            }
+
+            return $notifId;
         } catch (Throwable $e) {
             error_log('Notifications::notifyUser Error: ' . $e->getMessage());
             return 0;

@@ -59,11 +59,37 @@ $categoryIconMap = [
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= e($pageTitle) ?></title>
+    
+    <!-- PWA Web App Manifest & Browser Icons -->
+    <link rel="manifest" href="<?= e(url('manifest.json')) ?>">
     <link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/favicon.svg')) ?>">
+    <link rel="icon" type="image/png" sizes="192x192" href="<?= e(url('assets/img/icons/icon-192x192.png')) ?>">
+    <link rel="icon" type="image/png" sizes="512x512" href="<?= e(url('assets/img/icons/icon-512x512.png')) ?>">
+    
+    <!-- Apple iOS Safari Web App Capabilities -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SokoHub">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/icons/apple-touch-icon.png')) ?>">
+    <link rel="apple-touch-icon" sizes="152x152" href="<?= e(url('assets/img/icons/apple-touch-icon-152x152.png')) ?>">
+    <link rel="apple-touch-icon" sizes="167x167" href="<?= e(url('assets/img/icons/apple-touch-icon-167x167.png')) ?>">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= e(url('assets/img/icons/apple-touch-icon-180x180.png')) ?>">
+    
+    <!-- Theme & Windows Tiles -->
+    <meta name="theme-color" content="#FF6600">
+    <meta name="msapplication-TileColor" content="#FF6600">
+    <meta name="msapplication-TileImage" content="<?= e(url('assets/img/icons/icon-144x144.png')) ?>">
+
     <link rel="stylesheet" href="<?= e(url('assets/css/style.css?v=' . filemtime(__DIR__ . '/../assets/css/style.css'))) ?>">
     <script>
+        // Set application base configuration for PWA & AJAX
+        window.SokoHubConfig = {
+            baseUrl: '<?= e(rtrim(url(""), "/")) ?>'
+        };
+
         // Apply saved theme immediately before render
         (function() {
             var theme = localStorage.getItem('sokohub_theme');

@@ -2616,3 +2616,234 @@ table .lucide, table svg.lucide {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   PWA Installation Prompts, Safe Areas & Native App Mode
+   ========================================================= */
+
+/* Standalone & Installed PWA Optimizations */
+@media (display-mode: standalone) {
+  html, body {
+    overscroll-behavior-y: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Safe Area Insets for Notch and Home Indicator */
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .mobile-bottom-nav {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    height: auto !important;
+    min-height: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Prevent pull-to-refresh flicker in standalone mode */
+  body {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input, textarea, select, [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+}
+
+/* Floating PWA Install Banner (Android & Desktop) */
+.pwa-install-banner {
+  position: fixed;
+  bottom: 75px;
+  left: 1rem;
+  right: 1rem;
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 9998;
+  animation: pwaSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pwaSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pwa-install-banner.pwa-closing {
+  animation: pwaSlideDown 0.25s ease forwards;
+}
+
+@keyframes pwaSlideDown {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(20px); }
+}
+
+.pwa-banner-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.dark-mode .pwa-banner-card {
+  background: #0f172a;
+  border-color: #334155;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.pwa-close-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.pwa-close-btn:hover {
+  color: #1e293b;
+}
+
+.dark-mode .pwa-close-btn:hover {
+  color: #f8fafc;
+}
+
+.pwa-card-content {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  padding-right: 1.5rem;
+}
+
+.pwa-app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+
+.pwa-text-col h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.dark-mode .pwa-text-col h4 {
+  color: #f8fafc;
+}
+
+.pwa-text-col p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.dark-mode .pwa-text-col p {
+  color: #94a3b8;
+}
+
+.pwa-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+/* iOS Safari "Add to Home Screen" Instructions */
+.pwa-ios-banner {
+  position: fixed;
+  bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+  left: 1rem;
+  right: 1rem;
+  max-width: 440px;
+  margin: 0 auto;
+  z-index: 9998;
+  animation: pwaSlideUp 0.35s ease forwards;
+}
+
+.pwa-ios-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.dark-mode .pwa-ios-card {
+  background: #0f172a;
+  border-color: #334155;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.5);
+}
+
+.pwa-ios-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-right: 1.5rem;
+}
+
+.pwa-ios-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.dark-mode .pwa-ios-steps {
+  color: #cbd5e1;
+}
+
+.pwa-ios-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pwa-ios-step .step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ff6600;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* PWA Update Ready Toast */
+.pwa-update-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  background: #0f172a;
+  color: #ffffff;
+  border: 1px solid #334155;
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  font-size: 0.85rem;
+}
+
+.pwa-toast-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
