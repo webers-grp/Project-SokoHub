@@ -206,8 +206,9 @@ $devPages = [
     'pages/api/audit_log.php',
 ];
 
+$harness = str_replace('/', DIRECTORY_SEPARATOR, __DIR__ . '/test_page_harness.php');
 foreach ($devPages as $idx => $dp) {
-    $cmd = 'C:\xampp\php\php.exe ' . escapeshellarg(__DIR__ . '/test_page_harness.php') . ' ' . escapeshellarg($dp);
+    $cmd = "C:\\xampp\\php\\php.exe \"{$harness}\" \"{$dp}\" 2>&1";
     $out = trim((string) shell_exec($cmd));
     $isOk = str_starts_with($out, 'SUCCESS');
     assert_test("DEV-09-" . str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) . ": devconsole/{$dp} renders cleanly with zero errors", $isOk, $out);

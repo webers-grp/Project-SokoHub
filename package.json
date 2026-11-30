@@ -1,0 +1,26 @@
+{
+  "name": "sokohub-mobile",
+  "version": "1.0.0",
+  "description": "SokoHub Kenya Marketplace Native Mobile App Wrapper (Android & iOS) via Capacitor",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/sync_capacitor.js",
+    "cap:sync": "cap sync",
+    "cap:android": "cap open android",
+    "cap:ios": "cap open ios",
+    "cap:run:android": "cap run android",
+    "cap:run:ios": "cap run ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/network": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  }
+}

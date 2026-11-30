@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Offline | SokoHub Marketplace</title>
+    <style>
+        :root {
+            --primary: #FF6600;
+            --primary-dark: #E8192C;
+            --bg-dark: #0f172a;
+            --card-dark: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --emerald: #10b981;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        @media (prefers-color-scheme: dark) {
+            body { background: var(--bg-dark); color: var(--text-light); }
+            .card { background: var(--card-dark) !important; border-color: var(--border) !important; }
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 1.25rem;
+            max-width: 520px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 102, 0, 0.12), rgba(232, 25, 44, 0.12));
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 102, 0, 0.12);
+            color: var(--primary);
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+        p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        .notice-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            font-size: 0.85rem;
+            color: #b45309;
+            text-align: left;
+            margin-bottom: 1.75rem;
+            line-height: 1.5;
+        }
+        @media (prefers-color-scheme: dark) {
+            .notice-box { color: #fbbf24; }
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(255, 102, 0, 0.4);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: inherit;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-secondary:hover {
+            background: rgba(0,0,0,0.03);
+        }
+        @media (prefers-color-scheme: dark) {
+            .btn-secondary { border-color: var(--border); }
+            .btn-secondary:hover { background: rgba(255,255,255,0.05); }
+        }
+        .hub-footer {
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        @media (prefers-color-scheme: dark) {
+            .hub-footer { border-color: var(--border); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon-circle">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+                <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+            </svg>
+        </div>
+        <span class="badge">No Internet Connection</span>
+        <h1>You're Offline</h1>
+        <p>SokoHub couldn't reach the network. Previously loaded pages and offline assets are still accessible, but live stock, orders, and M-Pesa payments need an active connection.</p>
+        
+        <div class="notice-box">
+            <strong>Security Notice:</strong> M-Pesa STK push, checkout authorization, and account logins are deliberately disabled while offline to safeguard your funds and identity.
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="window.location.reload();">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 4 23 10 17 10"></polyline>
+                    <polyline points="1 20 1 14 7 14"></polyline>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                Retry Connection
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="window.history.back();">
+                Go Back
+            </button>
+        </div>
+
+        <div class="hub-footer">
+            SokoHub Marketplace &bull; Kirinyaga County Hubs (Kutus, Kerugoya, Kagio, Sagana, Mwea)<br>
+            Hotline: <strong>+254 700 000 000</strong>
+        </div>
+    </div>
+</body>
+</html>
