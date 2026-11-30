@@ -430,7 +430,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
     <?php else: ?>
         <!-- ==================== 2-COLUMN CHECKOUT FORM ==================== -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; align-items: start;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.5rem; align-items: start;">
             <!-- Left Column: Delivery & Payment Details -->
             <div class="card" style="padding: 1.75rem;">
                 <h2 style="color: var(--green-dark); margin-bottom: 1.25rem; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">

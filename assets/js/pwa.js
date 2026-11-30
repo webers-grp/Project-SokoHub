@@ -318,6 +318,37 @@
         }
     };
 
-    // Initialize Service Worker
+    /**
+     * 5. Native App Wrapper (Capacitor WebView Integrations)
+     */
+    function initCapacitorBridge() {
+        if (window.Capacitor && window.Capacitor.Plugins) {
+            const plugins = window.Capacitor.Plugins;
+
+            // Hide native splash screen once WebView completes initial render
+            if (plugins.SplashScreen && typeof plugins.SplashScreen.hide === 'function') {
+                plugins.SplashScreen.hide();
+            }
+
+            // Sync native status bar color with brand orange
+            if (plugins.StatusBar && typeof plugins.StatusBar.setBackgroundColor === 'function') {
+                plugins.StatusBar.setBackgroundColor({ color: '#FF6600' }).catch(function() {});
+            }
+
+            // Handle Android hardware back button inside native app shell
+            if (plugins.App && typeof plugins.App.addListener === 'function') {
+                plugins.App.addListener('backButton', function(state) {
+                    if (state && state.canGoBack) {
+                        window.history.back();
+                    } else if (typeof plugins.App.exitApp === 'function') {
+                        plugins.App.exitApp();
+                    }
+                });
+            }
+        }
+    }
+
+    // Initialize Service Worker & Native Bridges
     initServiceWorker();
+    initCapacitorBridge();
 })();

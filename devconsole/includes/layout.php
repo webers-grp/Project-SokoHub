@@ -122,6 +122,9 @@ function dev_header(string $title = 'Developer Console', string $activeNav = '',
         <!-- Topbar -->
         <header class="dev-topbar">
             <div class="dev-topbar-left">
+                <button type="button" class="dev-sidebar-toggle" id="devSidebarToggle" aria-label="Toggle Navigation">
+                    <?= icon('menu', 'lucide-sm') ?>
+                </button>
                 <!-- Environment Badges -->
                 <span class="badge <?= $isLive ? 'badge-production' : 'badge-sandbox' ?>">
                     &bull; <?= $isLive ? 'MPESA PRODUCTION' : 'MPESA SANDBOX' ?>
@@ -164,6 +167,24 @@ function dev_footer(): void
         </div><!-- /.dev-content -->
     </div><!-- /.dev-main -->
 </div><!-- /.dev-app -->
+<div class="dev-sidebar-backdrop" id="devSidebarBackdrop"></div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var toggle = document.getElementById('devSidebarToggle');
+    var sidebar = document.querySelector('.dev-sidebar');
+    var backdrop = document.getElementById('devSidebarBackdrop');
+    if (toggle && sidebar && backdrop) {
+        toggle.addEventListener('click', function() {
+            sidebar.classList.toggle('open');
+            backdrop.classList.toggle('active');
+        });
+        backdrop.addEventListener('click', function() {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('active');
+        });
+    }
+});
+</script>
 </body>
 </html>
 <?php

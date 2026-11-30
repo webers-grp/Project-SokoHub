@@ -187,13 +187,13 @@ require_once __DIR__ . '/../../includes/header.php';
                     </button>
                 </form>
 
-                <div style="text-align:right;">
+                <div class="cart-summary-col" style="text-align:right;">
                     <p class="muted">Items Subtotal: <strong><?= format_ksh($subtotal) ?></strong></p>
                     <p class="muted">Standard Local Delivery Fee: <strong><?= format_ksh($deliveryFee) ?></strong></p>
                     <p style="font-size:1.3rem; margin:0.45rem 0 0.9rem;">
                         Estimated Total: <strong style="color:var(--green-dark);"><?= format_ksh($subtotal + $deliveryFee) ?></strong>
                     </p>
-                    <a href="<?= e(url('pages/buyer/checkout.php')) ?>" class="btn btn-amber">
+                    <a href="<?= e(url('pages/buyer/checkout.php')) ?>" class="btn btn-amber btn-block-mobile" style="min-height: 48px;">
                         <span>Proceed to Checkout</span>
                         <?= icon('arrow-right', 'lucide-xs', 'white') ?>
                     </a>

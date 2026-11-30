@@ -318,3 +318,121 @@ svg.lucide, .lucide, [data-lucide] {
 .btn .lucide, .btn svg.lucide {
     margin-right: 0.35rem;
 }
+
+/* =========================================================
+   Mobile Responsiveness & Safe Area Insets (320px - 900px)
+   ========================================================= */
+.dev-sidebar-toggle {
+    display: none;
+}
+
+.dev-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 4999;
+    backdrop-filter: blur(2px);
+}
+
+.dev-sidebar-backdrop.active {
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .dev-app {
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow-x: hidden;
+    }
+
+    .dev-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 85vw;
+        z-index: 5000;
+        transform: translateX(-100%);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .dev-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .dev-sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 0.4rem 0.65rem;
+        border-radius: 6px;
+        cursor: pointer;
+        min-height: 38px;
+    }
+
+    .dev-topbar {
+        padding: 0.75rem 1rem;
+        padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .dev-topbar-left {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .dev-topbar-right {
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .dev-content {
+        padding: 1rem;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        overflow-x: hidden;
+    }
+
+    /* Responsive Tables in Developer Console */
+    table {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    pre, code {
+        overflow-x: auto;
+        max-width: 100%;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}
+
+@media (max-width: 600px) {
+    .card-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .stat-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 400px) {
+    .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
+}

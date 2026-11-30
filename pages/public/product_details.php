@@ -586,7 +586,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
         <!-- Seller Info -->
         <div id="tab-seller" class="tab-panel">
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1.5rem; align-items:start;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap:1.5rem; align-items:start;">
                 <div>
                     <h3 style="font-size:1rem; font-weight:800; color:var(--text-main); margin:0 0 0.75rem; display:flex; align-items:center; gap:0.4rem;"><?= icon('store', 'lucide-sm') ?> <span><?= e($product['business_name'] ?: $product['owner_name']) ?></span></h3>
                     <table style="border-collapse:collapse; width:100%; font-size:0.85rem;">

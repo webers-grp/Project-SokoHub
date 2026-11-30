@@ -393,7 +393,7 @@ require_once __DIR__ . '/../../includes/header.php';
                     </div>
 
                     <!-- Order Details & Actions Grid -->
-                    <div style="padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; background: #ffffff;">
+                    <div style="padding: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; background: #ffffff;">
                         <!-- Line Items -->
                         <div>
                             <h4 style="font-size: 0.85rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin: 0 0 0.75rem;">

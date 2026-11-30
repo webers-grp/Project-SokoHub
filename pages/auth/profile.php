@@ -353,7 +353,7 @@ require_once __DIR__ . '/../../includes/header.php';
 
     <!-- TAB 2: ADDRESSES -->
     <?php if ($activeTab === 'addresses'): ?>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.5rem;">
             <!-- Address List -->
             <div>
                 <h2 style="font-size: 1.25rem; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 1rem;">
