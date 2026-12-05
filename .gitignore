@@ -3,8 +3,11 @@
 config/db.local.php
 config/mail.local.php
 config/mpesa.local.php
+config/db.infinityfree.php
+database/infinityfree_setup.sql
 
 # Runtime / uploads / temporary files
+*.zip
 assets/img/uploads/*
 !assets/img/uploads/.gitkeep
 !assets/img/uploads/kyc/
